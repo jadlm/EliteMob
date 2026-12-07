@@ -327,3 +327,41 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .category-grid { gap: 15px 9px; }
   .category-caption strong { font-size: 15px; }
 }
+
+/* Visite vidéo du showroom : interface immersive sans simuler une captation 360°. */
+.virtual-visit { min-height: 560px; padding: 78px max(7vw, calc((100vw - 1240px)/2)); display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: clamp(34px, 7vw, 100px); background: #2e211e; color: var(--paper); }
+.visit-copy { max-width: 430px; }
+.visit-copy .eyebrow { color: #e2b899; }
+.visit-kicker { display: block; margin-top: 24px; color: #d6a47f; font-size: 8px; font-weight: 600; letter-spacing: .17em; }
+.visit-copy h2 { margin: 12px 0 19px; font: 500 clamp(42px, 5vw, 66px)/1.02 var(--serif); letter-spacing: -.045em; }
+.visit-copy h2 em { color: #d39a73; font-weight: 400; }
+.visit-copy > p { max-width: 370px; color: #e0d5ca; font-size: 12px; line-height: 1.9; }
+.visit-copy .button { margin-top: 13px; background: #d3a27d; color: #2e211e; }
+.visit-copy .button:hover { background: #ead0b8; }
+.visit-index { display: block; margin-top: 35px; padding-top: 13px; border-top: 1px solid #ffffff42; color: #d7c8bc; font-size: 8px; letter-spacing: .15em; }
+.visit-frame { min-width: 0; height: clamp(340px, 43vw, 510px); position: relative; overflow: hidden; border: 1px solid #ffffff34; background: #171311; }
+.visit-frame video { width: 100%; height: 100%; display: block; object-fit: contain; }
+.video-fallback { position: absolute; right: 12px; bottom: 12px; left: 12px; margin: 0; padding: 10px 12px; background: var(--paper); color: var(--ink); font-size: 10px; }
+.video-fallback a, .dialog-note a { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
+.frame-note { position: absolute; top: 14px; left: 14px; padding: 6px 9px; color: #fff; background: #2e211ebd; font-size: 7px; letter-spacing: .14em; pointer-events: none; }
+.visit-dialog { width: min(960px, calc(100vw - 32px)); max-width: none; max-height: min(94dvh, 1000px); padding: clamp(14px, 3vw, 28px); overflow: auto; border: 1px solid #8f7864; background: #eee8dc; color: var(--ink); }
+.visit-dialog::backdrop { background: #171311e8; }
+.dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--rule); }
+.dialog-actions { display: flex; align-items: center; gap: 8px; }
+.fullscreen-button { min-height: 42px; padding: 0 12px; border: 1px solid var(--wine); background: transparent; color: var(--wine); font-size: 10px; cursor: pointer; }
+.fullscreen-button:hover { background: var(--wine); color: var(--paper); }
+.dialog-bar .visit-kicker { margin: 0; }
+.dialog-bar h2 { margin: 5px 0 0; font: 500 clamp(22px, 3vw, 34px)/1.1 var(--serif); }
+.dialog-close { width: 42px; height: 42px; flex: 0 0 auto; border: 1px solid var(--rule); background: transparent; color: var(--wine); font-size: 27px; line-height: 1; cursor: pointer; }
+.dialog-video-wrap { height: min(65dvh, 690px); min-height: 220px; margin: 18px auto 0; display: flex; justify-content: center; background: #171311; }
+.dialog-video-wrap video { max-width: 100%; height: 100%; object-fit: contain; }
+.dialog-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+@media (max-width: 700px) {
+  .virtual-visit { padding: 62px 6%; grid-template-columns: 1fr; gap: 27px; }
+  .visit-copy h2 { font-size: 46px; }
+  .visit-copy > p { font-size: 12px; }
+  .visit-index { margin-top: 25px; }
+  .visit-frame { height: min(116vw, 480px); }
+  .visit-dialog { width: calc(100vw - 16px); padding: 12px; }
+  .dialog-video-wrap { height: 65dvh; }
+}

@@ -143,6 +143,39 @@ form.addEventListener("submit", (event) => {
 });
 
 const menuButton = document.querySelector(".menu-toggle");
+const visitDialog = document.querySelector("#visit-dialog");
+const openVisitButton = document.querySelector("#open-visit");
+const closeVisitButton = document.querySelector(".dialog-close");
+const fullscreenButton = document.querySelector(".fullscreen-button");
+const previewVideo = document.querySelector(".visit-frame video");
+const largeVisitVideo = document.querySelector("#visit-video-large");
+previewVideo.addEventListener("error", () => {
+  document.querySelector(".visit-frame .video-fallback").hidden = false;
+});
+if (previewVideo.error) document.querySelector(".visit-frame .video-fallback").hidden = false;
+openVisitButton.addEventListener("click", () => {
+  previewVideo.pause();
+  visitDialog.showModal();
+  closeVisitButton.focus();
+});
+closeVisitButton.addEventListener("click", () => visitDialog.close());
+fullscreenButton.addEventListener("click", async () => {
+  if (largeVisitVideo.webkitEnterFullscreen) {
+    largeVisitVideo.webkitEnterFullscreen();
+  } else if (document.fullscreenElement === largeVisitVideo) {
+    await document.exitFullscreen();
+  } else if (largeVisitVideo.requestFullscreen) {
+    await largeVisitVideo.requestFullscreen();
+  }
+});
+visitDialog.addEventListener("click", (event) => {
+  if (event.target === visitDialog) visitDialog.close();
+});
+visitDialog.addEventListener("close", () => {
+  largeVisitVideo.pause();
+  largeVisitVideo.currentTime = 0;
+  openVisitButton.focus();
+});
 menuButton.addEventListener("click", () => {
   const open = menuButton.getAttribute("aria-expanded") !== "true";
   menuButton.setAttribute("aria-expanded", String(open));
