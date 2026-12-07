@@ -257,3 +257,73 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .project-meta h3 { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* Boutique éditoriale adaptée à l’atelier : familles de meubles, projets et matières. */
+.atelier-ribbon { min-height: 31px; padding: 0 max(5vw, calc((100vw - 1280px)/2)); display: flex; justify-content: space-between; align-items: center; gap: 18px; background: var(--ink); color: #f5eee5; font-size: 8px; font-weight: 500; letter-spacing: .14em; }
+.atelier-ribbon i { padding: 0 6px; color: #d08c67; font-style: normal; }
+.atelier-ribbon a { margin-left: 7px; color: #e5b28d; text-decoration: underline; text-underline-offset: 3px; }
+.atelier-ribbon a b { padding-left: 4px; font-size: 11px; font-weight: 400; }
+.site-header { min-height: 75px; }
+.navigation { gap: clamp(18px, 2.5vw, 38px); }
+.category-showcase { max-width: var(--page); margin: 0 auto; padding: 100px 7% 112px; }
+.category-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 34px; }
+.category-heading h2 { margin: 17px 0 0; font: 500 clamp(40px, 4.8vw, 62px)/1.03 var(--serif); letter-spacing: -.045em; }
+.category-heading h2 em { color: var(--wine); font-weight: 400; }
+.category-heading > .text-link { margin-bottom: 8px; white-space: nowrap; }
+.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px 18px; }
+.category-tile { min-width: 0; display: flex; flex-direction: column; color: var(--ink); }
+.category-photo { aspect-ratio: 4 / 3; display: block; overflow: hidden; border: 1px solid #e0d8cc; background: #e7e1d7; }
+.category-photo img { width: 100%; height: 100%; padding: 7px; object-fit: contain; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.category-tile:hover .category-photo img { transform: scale(1.035); }
+.category-caption { min-height: 70px; padding: 10px 0 11px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; border-bottom: 1px solid var(--rule); }
+.category-caption > span { grid-column: 1 / -1; color: var(--wine); font-size: 7px; font-weight: 600; letter-spacing: .14em; }
+.category-caption strong { font: 500 18px/1.2 var(--serif); }
+.category-caption i { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--rule); color: var(--wine); font-size: 13px; font-style: normal; transition: color .2s, background .2s; }
+.category-tile:hover .category-caption i { background: var(--wine); color: var(--paper); }
+.portfolio { padding-top: 80px; }
+.gallery { gap: 18px; }
+.project-card { flex-basis: 30%; }
+.project-card:nth-child(4n + 1), .project-card:nth-child(4n + 2), .project-card:nth-child(4n + 3), .project-card:nth-child(4n + 4) { flex-basis: 30%; }
+.project-card > a { aspect-ratio: 1 / 1; border: 0; background: #e5ded2; }
+.project-card img { padding: 0; object-fit: contain; }
+.project-card:nth-child(4n + 2) > a img { object-position: center; }
+.project-meta { min-height: 75px; padding-top: 12px; }
+.project-meta > span { font-size: 8px; }
+.project-meta h3 { margin-top: 4px; font-size: 20px; }
+.project-open { width: 43px; height: 43px; opacity: 1; }
+.image-caption { min-height: 46px; font-size: 9px; }
+.intro-strip { justify-content: space-between; }
+.intro-strip p { margin-right: auto; }
+.intro-strip > a { padding-left: 20px; }
+@media (max-width: 900px) {
+  .category-showcase { padding: 82px 6% 88px; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 14px; }
+}
+@media (max-width: 700px) {
+  .atelier-ribbon { min-height: 28px; justify-content: center; padding: 0 4%; font-size: 7px; letter-spacing: .1em; }
+  .atelier-ribbon > span:first-child { display: none; }
+  .site-header { min-height: 68px; }
+  .category-showcase { padding: 72px 6% 75px; }
+  .category-heading { display: block; margin-bottom: 24px; }
+  .category-heading h2 { font-size: 44px; }
+  .category-heading > .text-link { display: inline-block; margin-top: 16px; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px 10px; }
+  .category-photo img { padding: 4px; }
+  .category-caption { min-height: 66px; padding-top: 8px; gap: 3px 6px; }
+  .category-caption > span { font-size: 6px; letter-spacing: .1em; }
+  .category-caption strong { font-size: clamp(15px, 4vw, 18px); }
+  .category-caption i { width: 25px; height: 25px; font-size: 12px; }
+  .portfolio { padding-top: 60px; }
+  .project-card, .project-card:nth-child(n) { flex-basis: 78%; }
+  .project-card > a { aspect-ratio: 4 / 3; }
+  .project-meta { min-height: 71px; }
+  .project-meta h3 { font-size: 18px; }
+  .project-open { width: 36px; height: 36px; }
+  .intro-strip { justify-content: flex-start; }
+  .intro-strip p { margin-right: auto; }
+}
+@media (max-width: 390px) {
+  .atelier-ribbon { font-size: 6.5px; }
+  .category-grid { gap: 15px 9px; }
+  .category-caption strong { font-size: 15px; }
+}

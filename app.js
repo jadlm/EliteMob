@@ -74,6 +74,13 @@ document.querySelectorAll(".filter").forEach((button) => button.addEventListener
   document.querySelectorAll(".filter").forEach((item) => { item.classList.toggle("active", item === button); item.setAttribute("aria-pressed", String(item === button)); });
   renderProjects(button.dataset.filter);
 }));
+document.querySelectorAll("[data-gallery-filter]").forEach((tile) => tile.addEventListener("click", () => {
+  const filterButton = document.querySelector(`.filter[data-filter="${tile.dataset.galleryFilter}"]`);
+  if (filterButton) {
+    document.querySelectorAll(".filter").forEach((item) => { item.classList.toggle("active", item === filterButton); item.setAttribute("aria-pressed", String(item === filterButton)); });
+    renderProjects(tile.dataset.galleryFilter);
+  }
+}));
 
 const form = document.querySelector("#quote-form");
 const errorMessage = document.querySelector("#form-error");
